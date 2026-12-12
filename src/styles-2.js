@@ -27,7 +27,10 @@ export const TRACKER_STYLE = `
   .tile-head:focus-visible { outline: 2px solid var(--primary-color, var(--tk-accent)); outline-offset: 2px; }
   .tile .row-text { gap: 0; }
   .badges .pill .num { font-variant-numeric: tabular-nums; }
-  button.pill { border: none; font: inherit; font-size: 12px; cursor: pointer; }
+  /* The ring button among the badges: outlined, no fill (ha-* charter); 1 px less padding for the outline. */
+  button.pill { font: inherit; font-size: 12px; cursor: pointer; padding: 0 6px; background: transparent;
+                border: 1px solid color-mix(in srgb, var(--c, var(--tk-accent)) 60%, transparent); }
+  button.pill:not(:disabled):hover { background: color-mix(in srgb, var(--c, var(--tk-accent)) 8%, transparent); }
   button.pill:disabled { opacity: .45; cursor: default; }
   button.pill:focus-visible { outline: 2px solid var(--primary-color, var(--tk-accent)); outline-offset: 1px; }
   /* The ring buttons: the accent mixed with the text colour, readable in the dark theme too. */
