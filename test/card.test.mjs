@@ -390,6 +390,50 @@ test("visual editor: defaults left out of the YAML; the mini editor adds the det
   assert.ok(new MiniEditor()._fields().some((f) => f.name === "mini_count"));
 });
 
+test("visual editor: schema and labels set again once the language's translations are in", () => {
+  const Editor = tk.element("tracker-card-editor");
+  const doc = tk.window.document;
+  const create = doc.createElement;
+  let form;
+  doc.createElement = (tag) => (form = { tag, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; } });
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const fr = { ...tk.STRINGS.fr };
+  for (const k of Object.keys(fr)) tk.STRINGS.fr[k] = tk.STRINGS.en[k];
+  try {
+    const ed = new Editor();
+    const config = { type: "custom:tracker-card", language: "fr" };
+    ed.setConfig(config);
+    ed.hass = makeHass();
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "title" }), tk.STRINGS.en.title);
+    Object.assign(tk.STRINGS.fr, fr);
+    // The redraw the translations loader asks for once the file is in.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.ok(JSON.stringify(form.schema).includes(JSON.stringify(fr.lang_auto)));
+    assert.equal(form.computeLabel({ name: "title" }), fr.title);
+  } finally {
+    Object.assign(tk.STRINGS.fr, fr);
+    doc.createElement = create;
+  }
+});
+
+test("charter: no filled button, outlined primary and active ones, tiles with a 10 px radius", async () => {
+  const { card } = await mount();
+  const css = card.shadowRoot.innerHTML.match(/<style>([\s\S]*?)<\/style>/g).join("\n");
+  const rule = (sel) => css.match(new RegExp(`(?:^|[}\\s])${sel.replace(/[.()]/g, "\\$&")} \\{([^}]*)\\}`))?.[1] ?? "";
+  assert.match(rule(".btn"), /background: transparent/);
+  assert.match(rule(".btn"), /border: 1px solid/);
+  assert.match(rule(".btn"), /border-radius: 18px/);
+  for (const sel of [".btn.primary", ".btn.active"]) {
+    assert.doesNotMatch(rule(sel), /background/, sel);
+    assert.match(rule(sel), /60%, transparent/, sel);
+  }
+  assert.match(rule("button.pill"), /background: transparent/);
+  assert.match(rule(".tile"), /border-radius: 10px/);
+});
+
 test("visual editor: trackers written as objects stay YAML-only, plain entity ids keep the picker", () => {
   const Editor = tk.element("tracker-card-editor");
   const ed = new Editor();
