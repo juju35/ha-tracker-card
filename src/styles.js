@@ -152,7 +152,7 @@ export const DIALOG_STYLE = `
   .stepper .val { font-size: 28px; font-weight: 400; min-width: 4ch; text-align: center; }
   .stepper .val small { font-size: 14px; color: var(--secondary-text-color); margin-left: 2px; }
   .presets { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-  .preset { font: inherit; font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 18px; cursor: pointer; color: var(--primary-text-color);
+  .preset { font: inherit; font-size: 13px; font-weight: 500; line-height: 14px; padding: 4px 10px; border-radius: 18px; cursor: pointer; color: var(--primary-text-color);
             background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color) 18%, transparent); }
   .preset:hover { background: color-mix(in srgb, var(--tk-accent) 8%, transparent); border-color: color-mix(in srgb, var(--tk-accent) 40%, transparent); }
   .preset.on { border-color: color-mix(in srgb, var(--tk-accent) 60%, transparent); color: color-mix(in srgb, var(--tk-accent) 40%, var(--primary-text-color)); }
