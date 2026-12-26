@@ -14,7 +14,10 @@ let chromium;
 try {
   ({ chromium } = await import("playwright"));
 } catch {}
-const browser = await chromium?.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}).catch(() => null);
+const browser = await chromium?.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}).catch((err) => {
+  if (process.env.CI) throw err;
+  return null;
+});
 
 const LANGS = ["en", "fr", "de", "hu", "el", "ru"];
 const WIDTHS = [190, 245, 300, 400, 460, 500];
