@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.10 - 2026-12-27
+
+### Fixes
+- With the classic header (`illustration: false`), a page scrolled to its end no longer moves up when the card is drawn again.
+
 ## 1.2.9 - 2026-12-26
 
 ### Fixes

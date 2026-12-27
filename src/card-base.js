@@ -183,12 +183,23 @@ export class CardBase extends HTMLElement {
     this._dialog = null;
   }
 
+  // A pill on a line of its own leaves it for a moment to be measured: the card keeps the height it had before the
+  // drawing meanwhile, or a page scrolled to its end would move up.
+  _fitPill() {
+    const { style } = this;
+    if (style) style.minHeight = `${this._fitHeight || 0}px`;
+    this._measurePill();
+    if (!style) return;
+    style.minHeight = "";
+    this._fitHeight = this.offsetHeight;
+  }
+
   // The status pill goes right after the title only when the whole title and the pill's whole label fit on that row;
   // otherwise it takes a line of its own under the subtitle (.titles.below, the subtitle cut to one line). In the
   // banner (where that line may run over the picture), when the titles still run below the top of the ground strip or
   // out of the banner, and in the classic header when the label does not fit even alone, the pill keeps its dot alone,
   // beside the title (.titles.dotonly). Measured in fractional pixels.
-  _fitPill() {
+  _measurePill() {
     for (const t of this.shadowRoot?.querySelectorAll?.(".titles") || []) {
       const row = t.querySelector(".trow");
       const chips = row ? [...row.querySelectorAll(":scope > .chip")] : [];
