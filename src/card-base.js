@@ -3,6 +3,7 @@
 // ---------------------------------------------------------------------------
 import { ICONS, asList, clamp, esc, fmtCountdown, intlLocale, stateCount, svgIcon, t } from "./helpers.js";
 import { BASE_STYLE, CONFIRM_GUARD_MS, DIALOG_STYLE, FOCUS_SELECTOR, focusKey, isOutside, watchOutside } from "./styles.js";
+import { rcMorph } from "./in-place-redraw.js";
 
 // What every card of this file shares: rendering only when something shown changed, no rewrite under a press, focus
 // kept for keyboard users, folding sections, a popup at the top of the card, live countdowns, service calls.
@@ -183,12 +184,23 @@ export class CardBase extends HTMLElement {
     this._dialog = null;
   }
 
+  // A pill on a line of its own leaves it for a moment to be measured: the card keeps the height it had before the
+  // drawing meanwhile, or a page scrolled to its end would move up.
+  _fitPill() {
+    const { style } = this;
+    if (style) style.minHeight = `${this._fitHeight || 0}px`;
+    this._measurePill();
+    if (!style) return;
+    style.minHeight = "";
+    this._fitHeight = this.offsetHeight;
+  }
+
   // The status pill goes right after the title only when the whole title and the pill's whole label fit on that row;
   // otherwise it takes a line of its own under the subtitle (.titles.below, the subtitle cut to one line). In the
   // banner (where that line may run over the picture), when the titles still run below the top of the ground strip or
   // out of the banner, and in the classic header when the label does not fit even alone, the pill keeps its dot alone,
   // beside the title (.titles.dotonly). Measured in fractional pixels.
-  _fitPill() {
+  _measurePill() {
     for (const t of this.shadowRoot?.querySelectorAll?.(".titles") || []) {
       const row = t.querySelector(".trow");
       const chips = row ? [...row.querySelectorAll(":scope > .chip")] : [];
@@ -254,26 +266,10 @@ export class CardBase extends HTMLElement {
     return null;
   }
 
-  // Writes the card, the same <ha-card> from one draw to the next: a new one stays empty until its own first render, a
-  // moment later, and measuring the status pill or giving the focus back in between would lay the page out without the
-  // card, which moves its scroll position.
+  // Writes the card in place (see rcMorph): the nodes stay, so the page keeps its scroll position, the card its
+  // animations and its focus.
   _fill(html) {
-    const root = this.shadowRoot;
-    const card = root.querySelector("ha-card");
-    const next = card && document.createElement("template");
-    if (next) next.innerHTML = html;
-    const fresh = next?.content.querySelector("ha-card");
-    if (!fresh) {
-      root.innerHTML = html;
-      return;
-    }
-    for (const { name } of [...card.attributes]) card.removeAttribute(name);
-    for (const { name, value } of fresh.attributes) card.setAttribute(name, value);
-    card.replaceChildren(...fresh.childNodes);
-    const nodes = [...next.content.childNodes];
-    for (const node of [...root.childNodes]) if (node !== card) node.remove();
-    card.before(...nodes.slice(0, nodes.indexOf(fresh)));
-    card.after(...nodes.slice(nodes.indexOf(fresh) + 1));
+    rcMorph(this.shadowRoot, html);
   }
 
   _update() {
