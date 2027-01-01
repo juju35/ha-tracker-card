@@ -51,6 +51,7 @@ export default {
   show_subtitle: "Покажи подзаглавие",
   no_registry: "Тази карта изисква Home Assistant 2024.8 или по-нов.",
   unavailable: "Недостъпно",
+  animations: "Анимации",
   illustration: "Анимирана илюстрация",
   illustration_theme: "Тема на илюстрацията",
   theme_auto: "Автоматично (следва темата)",

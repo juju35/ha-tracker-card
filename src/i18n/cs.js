@@ -51,6 +51,7 @@ export default {
   show_subtitle: "Zobrazit podtitul",
   no_registry: "Tato karta vyžaduje Home Assistant 2024.8 nebo novější.",
   unavailable: "Nedostupné",
+  animations: "Animace",
   illustration: "Animovaná ilustrace",
   illustration_theme: "Motiv ilustrace",
   theme_auto: "Automaticky (podle motivu)",

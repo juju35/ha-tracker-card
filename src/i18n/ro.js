@@ -51,6 +51,7 @@ export default {
   show_subtitle: "Afișează subtitlul",
   no_registry: "Acest card necesită Home Assistant 2024.8 sau mai nou.",
   unavailable: "Indisponibil",
+  animations: "Animații",
   illustration: "Ilustrație animată",
   illustration_theme: "Tema ilustrației",
   theme_auto: "Automat (urmează tema)",

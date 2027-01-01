@@ -169,6 +169,7 @@ zoom: true
 |---|---|---|---|
 | `title` | both | Tracked items | Card title |
 | `illustration` | both | `true` | The illustrated header (map, radar and pins); `false`: the classic header with a status chip |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | The header's picture: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `show_title` | both | `true` | Show the title in the header |
 | `show_subtitle` | both | `true` | Show the subtitle (how many items are home and away, or the item that needs a look) |
