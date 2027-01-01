@@ -51,6 +51,7 @@ export default {
   show_subtitle: "Prikaži podnaslov",
   no_registry: "Ta kartica potrebuje Home Assistant 2024.8 ali novejši.",
   unavailable: "Ni na voljo",
+  animations: "Animacije",
   illustration: "Animirana ilustracija",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Samodejno (sledi temi)",

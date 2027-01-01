@@ -51,6 +51,7 @@ export default {
   show_subtitle: "Показывать подзаголовок",
   no_registry: "Для этой карточки нужен Home Assistant 2024.8 или новее.",
   unavailable: "Недоступно",
+  animations: "Анимации",
   illustration: "Анимированная иллюстрация",
   illustration_theme: "Тема иллюстрации",
   theme_auto: "Автоматически (по теме)",

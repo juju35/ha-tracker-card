@@ -51,6 +51,7 @@ export default {
   show_subtitle: "Untertitel anzeigen",
   no_registry: "Diese Karte benötigt Home Assistant 2024.8 oder neuer.",
   unavailable: "Nicht verfügbar",
+  animations: "Animationen",
   illustration: "Animierte Illustration",
   illustration_theme: "Thema der Illustration",
   theme_auto: "Automatisch (folgt dem Design)",
